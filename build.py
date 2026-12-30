@@ -15,6 +15,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 POSTS_DIR = ROOT / "posts"
 DIST_DIR = ROOT / "dist"
+DOCS_DIR = ROOT / "docs"
 EXPORTS_DIR = ROOT / "exports"
 
 SITE_TITLE = "AI 아이디어 연구소"
@@ -1559,12 +1560,17 @@ def build_site(posts: list[dict[str, Any]]) -> None:
             render_bundle_viewer(bundle_md, len(posts)), encoding="utf-8"
         )
 
+    # Mirror dist/ -> docs/ so GitHub Pages "Deploy from a branch (main /docs)" works instantly
+    if DOCS_DIR.exists():
+        shutil.rmtree(DOCS_DIR)
+    shutil.copytree(DIST_DIR, DOCS_DIR)
+
 
 def main() -> None:
     posts = load_posts()
     write_exports(posts)
     build_site(posts)
-    print(f"[OK] Built {len(posts)} post(s) -> {DIST_DIR}")
+    print(f"[OK] Built {len(posts)} post(s) -> {DIST_DIR} and {DOCS_DIR}")
     print(f"[OK] Exported AI bundles -> {EXPORTS_DIR}")
 
 

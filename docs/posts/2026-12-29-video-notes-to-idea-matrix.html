@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>긴 영상 자료를 5분 아이디어 카드로 압축하는 기록 루틴 | AI 아이디어 연구소</title>
+  <meta name="description" content="1시간짜리 유튜브·세미나 영상을 다시 볼 필요 없이, 타임스탬프와 프로그램 아이디어 1개로 압축해 아카이빙하는 실전 루틴.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>
+(function() {
+  var saved = localStorage.getItem('idea-lab-theme');
+  if (saved === 'dark' || saved === 'light') {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  window.toggleTheme = function() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('idea-lab-theme', next);
+  };
+})();
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>AI 아이디어 연구소</a>
+      <nav class="top-actions">
+        <a class="btn" href="../index.html">← 목록으로</a>
+        <button class="btn" type="button" onclick="toggleTheme()">테마 전환</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-wrap">
+      <div class="article-meta">
+        <span class="badge">영상자료</span>
+        <span class="badge status-building">구현 중</span>
+        <span>2026-12-29</span>
+        <span class="score">★★★★☆ (4/5)</span>
+      </div>
+      <h1>긴 영상 자료를 5분 아이디어 카드로 압축하는 기록 루틴</h1>
+      <p class="article-summary">1시간짜리 유튜브·세미나 영상을 다시 볼 필요 없이, 타임스탬프와 프로그램 아이디어 1개로 압축해 아카이빙하는 실전 루틴.</p>
+
+      <div class="info-box">
+        <div><strong>자료 유형:</strong> 영상</div>
+        <div><strong>수익화 각도:</strong> 콘텐츠 + 자동화 툴</div>
+        <div><strong>원본 출처:</strong> <a href="https://example.com/video-to-idea-matrix" target="_blank" rel="noopener noreferrer">https://example.com/video-to-idea-matrix</a></div>
+        <div><strong>태그:</strong> <div class="tag-row"><span class="tag">#영상자료</span><span class="tag">#요약</span><span class="tag">#자동화</span><span class="tag">#Colab</span><span class="tag">#NotebookLM</span></div></div>
+      </div>
+
+      <div class="prose">
+        <h2>1. 원본 자료 요약</h2>
+<ul>
+<li>영상 자료는 텍스트보다 검색과 비교가 어려워 저장만 하고 다시 보지 않는 비율이 높다.</li>
+<li>시청 직후 <strong>핵심 주장 3줄 + 적용할 프로그램 아이디어 1줄 + 수익화 각도 1줄</strong>만 남겨도 자산 가치가 크게 올라간다.</li>
+<li>핵심 방법론 3가지:</li>
+</ul>
+<ol>
+<li>자막/스크립트 기반 요약은 Claude나 Gemini에 맡긴다.</li>
+<li>사람은 &quot;이게 내 프로그램 아이디어로 이어지는가?&quot; 판단만 한다.</li>
+<li>월말에 Colab으로 태그 빈도와 <code>idea_score</code>를 시각화해 다음 달 집중 주제를 결정한다.</li>
+</ol>
+<h2>2. 핵심 인사이트 (내 관점)</h2>
+<ul>
+<li>영상 자체를 백업하려는 욕심을 버리고 <strong>아이디어 카드 한 장</strong>으로 남기면 저장 속도와 활용도가 모두 5배 이상 빨라진다.</li>
+<li>공개 블로그에 정리된 영상 아이디어 카드는 나중에 관련 프로그램을 출시할 때 자연스러운 검색 유입 경로가 된다.</li>
+</ul>
+<h2>3. 프로그램 아이디어 산출</h2>
+<ul>
+<li><strong>한 줄 제품 컨셉:</strong> 영상 자막/메모를 붙여 넣으면 <code>idea-template.md</code> 규격의 블로그 포스트로 자동 변환해 주는 CLI/웹 유틸리티</li>
+<li><strong>해결하는 문제:</strong> 긴 AI 세미나·튜토리얼 영상을 소화하고 기록하는 데 드는 시간 과부하</li>
+<li><strong>대상 사용자:</strong> 해외/국내 AI 영상 학습량이 많은 기획자, 개발자, 크리에이터</li>
+<li><strong>최소 기능(MVP):</strong></li>
+<li>텍스트/자막 입력 → frontmatter 포함 마크다운 생성</li>
+<li>자동 태그 추천 및 <code>idea_score</code> 초안 부여</li>
+<li><code>posts/</code> 폴더 저장 후 <code>build.py</code> 자동 실행</li>
+</ul>
+<h2>4. 수익화 각도</h2>
+<ul>
+<li><strong>예상 과금 모델:</strong> 오픈소스/무료 로컬 버전 + 원클릭 웹 앱/크롬 확장(월 소액 구독)</li>
+<li><strong>초기 검증 방법:</strong> 이 루틴으로 영상 10편을 정리해 보고, 수작업에서 가장 귀찮은 단계 1개를 자동화 스크립트로 만든다.</li>
+</ul>
+<h2>5. 다음 실행 항목 (Next Action)</h2>
+<ul>
+<li class="task-item"><input type="checkbox" disabled> 밀린 AI 영상 북마크 중 상위 3개만 골라 카드로 정리하기</li>
+<li class="task-item"><input type="checkbox" disabled> Claude에게 <code>CLAUDE.md</code> 규칙대로 자막 → <code>posts/</code> 초안 변환 테스트하기</li>
+</ul>
+      </div>
+
+      <nav class="post-nav" aria-label="이전/다음 글">
+        <a href="2026-12-30-instagram-youtube-agent-skills.html">← Instagram · YouTube AI 에이전트 스킬 24종 분석 및 동화 쇼츠 자동화 실습</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      AI 아이디어 연구소 · 단일 원본 파일: <code>posts/2026-12-29-video-notes-to-idea-matrix.md</code>
+    </div>
+  </footer>
+</body>
+</html>

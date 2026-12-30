@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NotebookLM 번들 | AI 아이디어 연구소</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>
+(function() {
+  var saved = localStorage.getItem('idea-lab-theme');
+  if (saved === 'dark' || saved === 'light') {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  window.toggleTheme = function() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('idea-lab-theme', next);
+  };
+})();
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>AI 아이디어 연구소</a>
+      <nav class="top-actions">
+        <button class="btn" type="button" id="copyBtn">전체 복사</button>
+        <a class="btn" href="notebooklm_bundle.md" download>MD 다운로드</a>
+        <a class="btn" href="../index.html">← 목록으로</a>
+        <button class="btn" type="button" onclick="toggleTheme()">테마 전환</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-wrap" style="max-width: 920px;">
+      <div class="article-meta">
+        <span class="badge">NotebookLM 통합 소스</span>
+        <span>총 4건</span>
+      </div>
+      <h1>notebooklm_bundle.md</h1>
+      <p class="article-summary">아래 내용을 전체 복사하거나 <code>.md</code> 파일로 다운로드해 NotebookLM 소스에 추가하세요. (UTF-8 인코딩 적용)</p>
+      <div class="prose">
+        <pre id="bundleContent" style="white-space: pre-wrap; word-break: break-word;"><code># AI 아이디어 연구소 — NotebookLM 통합 소스 번들
+- 생성 시각: 2026-12-31 08:40:39
+- 총 기록 수: 4
+
+## 목차
+1. [2026-12-31] (AI스킬 / 검증 중 / 점수 5) 흩어진 AI 스킬과 프롬프트를 아이디어 자산으로 바꾸는 3단계 구조
+2. [2026-12-30] (교육 / 초기 아이디어 / 점수 4) 교육·강의 노트를 1인 마이크로 SaaS 기획서로 전환하는 공식
+3. [2026-12-30] (AI스킬 / 구현 중 / 점수 5) Instagram · YouTube AI 에이전트 스킬 24종 분석 및 동화 쇼츠 자동화 실습
+4. [2026-12-29] (영상자료 / 구현 중 / 점수 4) 긴 영상 자료를 5분 아이디어 카드로 압축하는 기록 루틴
+
+---
+
+## 흩어진 AI 스킬과 프롬프트를 아이디어 자산으로 바꾸는 3단계 구조
+- 날짜: 2026-12-31
+- 카테고리: AI스킬
+- 상태: validating (검증 중)
+- 아이디어 점수: 5/5
+- 수익화 각도: 템플릿 판매 / 마이크로 SaaS
+- 자료 유형: 스킬
+- 출처 URL: https://example.com/ai-skill-workflow
+- 태그: AI스킬, 마크다운, 지식관리, NotebookLM, Claude
+- 한 줄 요약: 수집만 하고 잊히는 AI 스킬을 단일 마크다운 원본으로 묶어 정적 블로그·NotebookLM·Colab·Claude가 동시에 활용하는 기록 체계.
+
+## 1. 원본 자료 요약
+- AI 스킬·프롬프트·도구 팁은 매일 늘어나지만 폴더와 북마크에 흩어져 실제 결과물로 이어지지 않는다.
+- 모든 기록을 **고정된 frontmatter + 아이디어 산출 템플릿**으로 저장하면 사람과 AI가 모두 같은 구조로 분석할 수 있다.
+- 핵심 방법론 3가지:
+  1. 수집(Raw)과 아이디어화(Synthesized)를 한 문서 안에서 연결한다.
+  2. 공개 정적 사이트(GitHub Pages)로 외부 신뢰와 기록 습관을 동시에 만든다.
+  3. NotebookLM(질의·연결)과 Google Colab(정량 분석)으로 다음 프로젝트 우선순위를 뽑는다.
+
+## 2. 핵심 인사이트 (내 관점)
+- 자료를 더 많이 모으는 것보다 **내가 반복해서 저장하는 주제 패턴**을 보는 게 수익화에 훨씬 유리하다.
+- `Claude`와 `Antigravity(Gemini)`가 같은 마크다운 폴더를 읽고 쓰게 만들면, 초안 작성과 구조화 비용이 거의 0에 가까워진다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 로컬 마크다운 메모를 자동으로 공개 연구소 블로그 + NotebookLM 번들 + Colab 분석 데이터셋으로 변환하는 개인 IP 빌더
+- **해결하는 문제:** 공부·수집한 AI 자료가 실제 제품 기획과 매출로 이어지지 않는 단절 문제
+- **대상 사용자:** AI 도구와 학습 자료를 많이 모으는 1인 개발자·크리에이터·강사
+- **최소 기능(MVP):**
+  - 아이디어 산출 템플릿 기반 `.md` 파서
+  - 검색·카테고리·태그 필터가 있는 무료 정적 웹사이트 자동 생성
+  - NotebookLM 통합 `.md` + Colab `CSV/JSON` 자동 Export
+
+## 4. 수익화 각도
+- **예상 과금 모델:** 블로그 공개 기록(무료) → 스타터 템플릿/자동화 워크플로 패키지(일회성 유료) → 클라우드 동기화/분석 대시보드(월 구독)
+- **초기 검증 방법:** 이 블로그 자체가 첫 번째 실전 사례(Build in Public). 30개의 기록을 쌓아 가장 반응이 좋은 카테고리부터 제품화한다.
+
+## 5. 다음 실행 항목 (Next Action)
+- [ ] 기존에 모아둔 AI 스킬 노트 5개를 `posts/`에 템플릿 형식으로 옮기기
+- [ ] `exports/notebooklm_bundle.md`를 NotebookLM 소스로 업로드해 공통 키워드 뽑기
+- [ ] Google Colab `analysis.ipynb`에서 카테고리별 `idea_score` 분포 확인하기
+
+---
+
+## 교육·강의 노트를 1인 마이크로 SaaS 기획서로 전환하는 공식
+- 날짜: 2026-12-30
+- 카테고리: 교육
+- 상태: idea (초기 아이디어)
+- 아이디어 점수: 4/5
+- 수익화 각도: 월 구독 SaaS
+- 자료 유형: 교육
+- 출처 URL: https://example.com/learning-to-saas
+- 태그: 교육, 기획, 마이크로SaaS, 수익화
+- 한 줄 요약: 강의를 들으며 적은 요약 노트에 &#x27;반복되는 불편함&#x27;과 &#x27;MVP 3기능&#x27; 항목을 강제로 붙여 바로 만들 수 있는 프로그램 후보로 전환하는 방법.
+
+## 1. 원본 자료 요약
+- 대부분의 학습 기록은 &quot;무엇을 배웠다&quot;에서 끝나고 &quot;무엇을 만들 것인가&quot;로 넘어가지 못한다.
+- 강의 하나당 반드시 **해결 가능한 작은 문제 1개**와 **3일 안에 만들 수 있는 MVP 기능 3개**를 기록한다.
+- 핵심 방법론 3가지:
+  1. 이론 요약은 5줄 이내로 제한한다.
+  2. 실습 중 막힌 지점을 그대로 제품 아이디어로 전환한다.
+  3. 비슷한 문제가 3번 이상 등장하면 구현 후보(`validating`)로 승격한다.
+
+## 2. 핵심 인사이트 (내 관점)
+- 수익화가 되는 프로그램은 거창한 아이디어보다 **내가 교육 자료를 따라 하다 직접 불편했던 순간**에서 가장 빠르게 나온다.
+- frontmatter의 `status` 값을 `idea → validating → building → shipped`로 관리하면 Colab에서 파이프라인 병목을 바로 볼 수 있다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 강의·문서 요약에서 &#x27;불편 포인트&#x27;와 &#x27;MVP 체크리스트&#x27;를 자동 추출해 우선순위 점수를 매기는 아이디어 매트릭스 도구
+- **해결하는 문제:** 배운 건 많지만 무엇부터 코드로 만들어야 할지 결정 장애가 오는 문제
+- **대상 사용자:** AI·코딩 강의를 꾸준히 듣는 1인 빌더 및 직장인 사이드 프로젝트러
+- **최소 기능(MVP):**
+  - 강의 링크/노트 입력 시 아이디어 산출 `.md` 초안 생성
+  - `idea_score` 기준 상위 후보 정렬 뷰
+  - 주간 회고용 NotebookLM 요약 프롬프트 제공
+
+## 4. 수익화 각도
+- **예상 과금 모델:** 무료 정적 템플릿 공개 → 팀/스터디용 공유 보드 및 자동 리포트(월 구독)
+- **초기 검증 방법:** 2주 동안 듣는 모든 교육 자료를 이 형식으로 기록하고, 가장 점수가 높은 1개 아이디어를 주말 프로젝트로 구현해 공개한다.
+
+## 5. 다음 실행 항목 (Next Action)
+- [ ] 최근 수강한 AI 교육 자료 3개를 이 기준으로 점수 매겨보기
+- [ ] `status: validating`으로 올릴 1순위 아이디어 선정하기
+
+---
+
+## Instagram · YouTube AI 에이전트 스킬 24종 분석 및 동화 쇼츠 자동화 실습
+- 날짜: 2026-12-30
+- 카테고리: AI스킬
+- 상태: building (구현 중)
+- 아이디어 점수: 5/5
+- 수익화 각도: 콘텐츠 자동화 SaaS / 교육·템플릿 판매
+- 자료 유형: 스킬
+- 출처 URL: https://github.com/Jakeschincariol/instagram-agent-skill
+- 태그: Instagram, YouTube, Shorts, AI스킬, Claude, 자동화, 콘텐츠
+- 한 줄 요약: 무료·무의존성 Claude 스킬 24종(Instagram 13개 + YouTube 11개)과 Python 검증 도구 11종을 활용해 토끼와 거북이 캐러셀·3분 동화 쇼츠 대본/패키징/SEO까지 완성한 실습 기록.
+
+## 1. 원본 자료 요약
+- 로컬 작업 폴더 `D:\AI\DEV\2612 month\1230-instaram-auto`에 설치·실습한 오픈소스 AI 에이전트 스킬 모음 및 산출물 정리:
+  - **`instagram-agent-skill` (13개 스킬, MIT, API 키 불필요):** `/ig-reel`, `/ig-viral`, `/ig-caption`, `/ig-carousel`, `/ig-story`, `/ig-profile`, `/ig-plan`, `/ig-human`, `/ig-comment`, `/ig-reply`, `/ig-dm`, `/ig-repurpose`, `/ig-audit`
+  - **`youtube-agent-skill` (11개 스킬, MIT, API 키 불필요):** `/yt-script`, `/yt-package`, `/yt-edit`, `/yt-comment`, `/yt-plan`, `/yt-viral`, `/yt-retention`, `/yt-shorts`, `/yt-seo`, `/yt-chapters`, `/yt-audit`
+- **핵심 Python 로컬 도구(무의존성):**
+  1. Instagram: `hookscore.py`(26개 훅 공식 채점), `beats.py`(발화 시간/루프 점검), `caption.py`(피드 125자 컷/해시태그 5개 제한 점검), `humanize.py` &amp; `detect.py`(AI 특유 문체·비가시 문자 제거)
+  2. YouTube: `hookscore.py`(21개 훅 공식), `title.py`(제목+썸네일 조합 채점), `deadair.py`(편집 컷 리스트), `chapters.py`(챕터 검증), `retention.py`(이탈 구간 분석), `swipe.py`(채널 중앙값 대비 아웃라이어 발굴)
+- **직접 생성·검증한 산출물:**
+  - `instagram-agent-guide.html` (한국어 가이드)
+  - `carousel-rabbit-turtle.html` (토끼와 거북이 인스타 캐러셀, `Run-Carousel.bat`)
+  - `youtube-short-rabbit-turtle.md` / `youtube-short-rabbit-turtle.html` (`Run-Short.bat`) — 약 35~40초 분량 YouTube Shorts, **`title.py` 100/100** 확정 패키징(&quot;초등학생도 3분 만에 만드는 토끼와 거북이 동화&quot; / 썸네일 문구 &quot;순서만 바꾸면 끝!&quot;)
+
+## 2. 핵심 인사이트 (내 관점)
+- **단순 프롬프트 vs. 로컬 검증 스크립트 결합:** 이 스킬 팩이 강력한 이유는 LLM에게 &quot;잘 써줘&quot;라고 맡기는 게 아니라, **Python 채점·린터 도구(`hookscore.py`, `caption.py`, `title.py`, `detect.py`)**로 발행 전 객관적 품질을 강제하기 때문이다.
+- **사람 최종 승인 구조:** 자동으로 업로드하지 않고 **&quot;AI는 작성·검증, 사람은 승인·게시&quot;** 원칙을 지켜 계정 리스크와 품질 저하를 동시에 막는다.
+- **하나의 소재 → 멀티 포맷 확장:** &quot;토끼와 거북이 동화&quot;라는 한 가지 소재를 `캐러셀(Instagram)` → `3분 동화 쇼츠(YouTube)` → `가이드 HTML`까지 한 폴더에서 빠르게 파생시켰다.
+- **한국어 특화 튜닝 포인트:** `voice.md`(한국어 390자/분 기준 등)와 한국어 AI 슬롭 표현 사전만 보강하면 국내 크리에이터용 강력한 툴킷이 된다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 주제 하나를 넣으면 **인스타 릴스·캐러셀 + 유튜브 쇼츠 대본·제목/썸네일 채점·SEO**까지 원클릭으로 생성·검증해 주는 **한국어 원소스 멀티유즈 콘텐츠 스튜디오**
+- **해결하는 문제:** 숏폼/캐러셀 제작 시 매번 훅·자막 길이·캡션 125자 컷·해시태그 제한·AI 냄새나는 문체를 수작업으로 확인해야 하는 비효율
+- **대상 사용자:** 1인 크리에이터, AI/교육 콘텐츠 제작자, 소상공인 마케터, 학부모/동화 콘텐츠 채널 운영자
+- **최소 기능(MVP):**
+  - 기능 1: 주제 입력 → `voice.md` 말투 반영 쇼츠 대본 + 캐러셀 슬라이드 JSON 생성
+  - 기능 2: 내장 채점 패널 (`hookscore`, `beats`, `caption 125자`, `title+thumb`, `humanize`) 한국어판 통합
+  - 기능 3: 미리보기 HTML(1080×1350 캐러셀 / 쇼츠 타임코드 보드) 및 복사용 설명글·태그 일괄 출력
+
+## 4. 수익화 각도
+- **예상 과금 모델:**
+  - 무료 공개: 기본 훅 공식 및 블로그 제작 사례(검색 유입 확보)
+  - 일회성 판매: 한국어 `voice.md` 템플릿 + 한국어 슬롭 사전 + 원클릭 로컬 실행 패키지
+  - 월 구독 SaaS: 웹 기반 멀티채널(인스타/유튜브/스레드) 채점·리퍼포징 스튜디오
+- **초기 검증 방법:** 토끼와 거북이 시리즈처럼 동화/교육 주제로 실제 쇼츠·캐러셀 10편을 올려 **조회수·저장수·평균 시청 지속률** 데이터를 이 블로그(`exports/records.csv`)에 함께 누적 검증한다.
+
+## 5. 다음 실행 항목 (Next Action)
+- [ ] `instagram-agent-skill`, `youtube-agent-skill`의 한국어 `voice.md` 및 한국어 AI 슬롭 사전 커스터마이징
+- [ ] 실제 업로드용 토끼와 거북이 쇼츠·캐러셀 1편 발행 후 성과(조회수/이탈률) 기록하기
+- [ ] NotebookLM에 이 기록과 기존 아이디어들을 묶어 &quot;가장 먼저 제품화할 1개 기능&quot; 질문하기
+- [ ] [원본 프로젝트 참고] YouTube 에이전트 스킬: https://github.com/Jakeschincariol/youtube-agent-skill
+
+---
+
+## 긴 영상 자료를 5분 아이디어 카드로 압축하는 기록 루틴
+- 날짜: 2026-12-29
+- 카테고리: 영상자료
+- 상태: building (구현 중)
+- 아이디어 점수: 4/5
+- 수익화 각도: 콘텐츠 + 자동화 툴
+- 자료 유형: 영상
+- 출처 URL: https://example.com/video-to-idea-matrix
+- 태그: 영상자료, 요약, 자동화, Colab, NotebookLM
+- 한 줄 요약: 1시간짜리 유튜브·세미나 영상을 다시 볼 필요 없이, 타임스탬프와 프로그램 아이디어 1개로 압축해 아카이빙하는 실전 루틴.
+
+## 1. 원본 자료 요약
+- 영상 자료는 텍스트보다 검색과 비교가 어려워 저장만 하고 다시 보지 않는 비율이 높다.
+- 시청 직후 **핵심 주장 3줄 + 적용할 프로그램 아이디어 1줄 + 수익화 각도 1줄**만 남겨도 자산 가치가 크게 올라간다.
+- 핵심 방법론 3가지:
+  1. 자막/스크립트 기반 요약은 Claude나 Gemini에 맡긴다.
+  2. 사람은 &quot;이게 내 프로그램 아이디어로 이어지는가?&quot; 판단만 한다.
+  3. 월말에 Colab으로 태그 빈도와 `idea_score`를 시각화해 다음 달 집중 주제를 결정한다.
+
+## 2. 핵심 인사이트 (내 관점)
+- 영상 자체를 백업하려는 욕심을 버리고 **아이디어 카드 한 장**으로 남기면 저장 속도와 활용도가 모두 5배 이상 빨라진다.
+- 공개 블로그에 정리된 영상 아이디어 카드는 나중에 관련 프로그램을 출시할 때 자연스러운 검색 유입 경로가 된다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 영상 자막/메모를 붙여 넣으면 `idea-template.md` 규격의 블로그 포스트로 자동 변환해 주는 CLI/웹 유틸리티
+- **해결하는 문제:** 긴 AI 세미나·튜토리얼 영상을 소화하고 기록하는 데 드는 시간 과부하
+- **대상 사용자:** 해외/국내 AI 영상 학습량이 많은 기획자, 개발자, 크리에이터
+- **최소 기능(MVP):**
+  - 텍스트/자막 입력 → frontmatter 포함 마크다운 생성
+  - 자동 태그 추천 및 `idea_score` 초안 부여
+  - `posts/` 폴더 저장 후 `build.py` 자동 실행
+
+## 4. 수익화 각도
+- **예상 과금 모델:** 오픈소스/무료 로컬 버전 + 원클릭 웹 앱/크롬 확장(월 소액 구독)
+- **초기 검증 방법:** 이 루틴으로 영상 10편을 정리해 보고, 수작업에서 가장 귀찮은 단계 1개를 자동화 스크립트로 만든다.
+
+## 5. 다음 실행 항목 (Next Action)
+- [ ] 밀린 AI 영상 북마크 중 상위 3개만 골라 카드로 정리하기
+- [ ] Claude에게 `CLAUDE.md` 규칙대로 자막 → `posts/` 초안 변환 테스트하기
+
+---
+</code></pre>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('copyBtn');
+      var pre = document.getElementById('bundleContent');
+      btn.addEventListener('click', function() {
+        navigator.clipboard.writeText(pre.textContent || '').then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '복사 완료!';
+          setTimeout(function() { btn.textContent = orig; }, 1600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
