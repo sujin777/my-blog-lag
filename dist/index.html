@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 아이디어 연구소</title>
+  <meta name="description" content="AI 스킬 · 교육 · 영상 자료를 아이디어 산출 형식으로 기록·분석해 프로그램과 수익화로 연결하는 공개 아카이브">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+(function() {
+  var saved = localStorage.getItem('idea-lab-theme');
+  if (saved === 'dark' || saved === 'light') {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  window.toggleTheme = function() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('idea-lab-theme', next);
+  };
+})();
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>AI 아이디어 연구소</a>
+      <nav class="top-actions">
+        <a class="btn" style="background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;" href="write.html">+ 새 기록 작성</a>
+        <a class="btn" href="data/notebooklm_bundle.html">NotebookLM 번들</a>
+        <a class="btn" href="data/records.csv" download>Colab CSV</a>
+        <button class="btn" type="button" onclick="toggleTheme()">테마 전환</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>AI 아이디어 연구소</h1>
+      <p>AI 스킬 · 교육 · 영상 자료를 아이디어 산출 형식으로 기록·분석해 프로그램과 수익화로 연결하는 공개 아카이브</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">전체 기록</div>
+          <div class="stat-value">4</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">검증/구현/출시</div>
+          <div class="stat-value">3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">평균 아이디어 점수</div>
+          <div class="stat-value">4.5 / 5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">카테고리</div>
+          <div class="stat-value">3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="기록 검색 및 필터">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="제목, 태그, 수익화 모델, 본문 키워드로 검색...">
+        <button id="resetBtn" class="btn" type="button">초기화</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">카테고리:</span>
+        <button class="chip active" data-filter-cat="ALL">전체</button><button class="chip" data-filter-cat="AI스킬">AI스킬</button><button class="chip" data-filter-cat="교육">교육</button><button class="chip" data-filter-cat="영상자료">영상자료</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">진행 상태:</span>
+        <button class="chip active" data-filter-status="ALL">전체</button><button class="chip" data-filter-status="idea">초기 아이디어 (1)</button><button class="chip" data-filter-status="validating">검증 중 (1)</button><button class="chip" data-filter-status="building">구현 중 (2)</button><button class="chip" data-filter-status="shipped">출시/수익화 (0)</button>
+      </div>
+    </section>
+
+    <section class="cards-grid" id="cardsGrid">
+      
+            <article class="card"
+              data-category="AI스킬"
+              data-status="validating"
+              data-search="흩어진 ai 스킬과 프롬프트를 아이디어 자산으로 바꾸는 3단계 구조 수집만 하고 잊히는 ai 스킬을 단일 마크다운 원본으로 묶어 정적 블로그·notebooklm·colab·claude가 동시에 활용하는 기록 체계. ai스킬 템플릿 판매 / 마이크로 saas 스킬 ai스킬 마크다운 지식관리 notebooklm claude ## 1. 원본 자료 요약
+- ai 스킬·프롬프트·도구 팁은 매일 늘어나지만 폴더와 북마크에 흩어져 실제 결과물로 이어지지 않는다.
+- 모든 기록을 **고정된 frontmatter + 아이디어 산출 템플릿**으로 저장하면 사람과 ai가 모두 같은 구조로 분석할 수 있다.
+- 핵심 방법론 3가지:
+  1. 수집(raw)과 아이디어화(synthesized)를 한 문서 안에서 연결한다.
+  2. 공개 정적 사이트(github pages)로 외부 신뢰와 기록 습관을 동시에 만든다.
+  3. notebooklm(질의·연결)과 google colab(정량 분석)으로 다음 프로젝트 우선순위를 뽑는다.
+
+## 2. 핵심 인사이트 (내 관점)
+- 자료를 더 많이 모으는 것보다 **내가 반복해서 저장하는 주제 패턴**을 보는 게 수익화에 훨씬 유리하다.
+- `claude`와 `antigravity(gemini)`가 같은 마크다운 폴더를 읽고 쓰게 만들면, 초안 작성과 구조화 비용이 거의 0에 가까워진다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 로컬 마크다운 메모를 자동으로 공개 연구소 블로그 + notebooklm 번들 + colab 분석 데이터셋으로 변환하는 개인 ip 빌더
+- **해결하는 문제:** 공부·수집한 ai 자료가 실제 제품 기획과 매출로 이어지지 않는 단절 문제
+- **대상 사용자:** ai 도구와 학습 자료를 많이 모으는 1인 개발자·크리에이터·강사
+- **최소 기능(mvp):**
+  - 아이디어 산출 템플릿 기반 `.md` 파서
+  - 검색·카테고리·태그 필터가 있는 무료 정적 웹사이트 자동 생성
+  - notebooklm 통합 `.md` + colab `csv/json` 자동 export
+
+## 4. 수익화 각도
+- **예상 과금 모델:** 블로그 공개 기록(무료) → 스타터 템플릿/자동화 워크플로 패키지(일회성 유료) → 클라우드 동기화/분석 대시보드(월 구독)
+- **초기 검증 방법:** 이 블로그 자체가 첫 번째 실전 사례(build in public). 30개의 기록을 쌓아 가장 반응이 좋은 카테고리부터 제품화한다.
+
+## 5. 다음 실행 항목 (next action)
+- [ ] 기존에 모아둔 ai 스킬 노트 5개를 `posts/`에 템플릿 형식으로 옮기기
+- [ ] `exports/notebooklm_bundle.md`를 notebooklm 소스로 업로드해 공통 키워드 뽑기
+- [ ] google colab `analysis.ipynb`에서 카테고리별 `idea_score` 분포 확인하기">
+              <div class="card-meta">
+                <span>2026-12-31 · 스킬</span>
+                <span class="score" title="아이디어 점수 5/5">★★★★★</span>
+              </div>
+              <div class="badges">
+                <span class="badge">AI스킬</span>
+                <span class="badge status-validating">검증 중</span>
+              </div>
+              <h2><a href="posts/2026-12-31-ai-skill-workflow-archive.html">흩어진 AI 스킬과 프롬프트를 아이디어 자산으로 바꾸는 3단계 구조</a></h2>
+              <p class="card-summary">수집만 하고 잊히는 AI 스킬을 단일 마크다운 원본으로 묶어 정적 블로그·NotebookLM·Colab·Claude가 동시에 활용하는 기록 체계.</p>
+              <div class="tag-row"><span class="tag">#AI스킬</span><span class="tag">#마크다운</span><span class="tag">#지식관리</span><span class="tag">#NotebookLM</span><span class="tag">#Claude</span></div>
+              <div class="card-foot">
+                <span>수익화: 템플릿 판매 / 마이크로 SaaS</span>
+                <a href="posts/2026-12-31-ai-skill-workflow-archive.html">자세히 →</a>
+              </div>
+            </article>
+            
+            <article class="card"
+              data-category="교육"
+              data-status="idea"
+              data-search="교육·강의 노트를 1인 마이크로 saas 기획서로 전환하는 공식 강의를 들으며 적은 요약 노트에 &#x27;반복되는 불편함&#x27;과 &#x27;mvp 3기능&#x27; 항목을 강제로 붙여 바로 만들 수 있는 프로그램 후보로 전환하는 방법. 교육 월 구독 saas 교육 교육 기획 마이크로saas 수익화 ## 1. 원본 자료 요약
+- 대부분의 학습 기록은 &quot;무엇을 배웠다&quot;에서 끝나고 &quot;무엇을 만들 것인가&quot;로 넘어가지 못한다.
+- 강의 하나당 반드시 **해결 가능한 작은 문제 1개**와 **3일 안에 만들 수 있는 mvp 기능 3개**를 기록한다.
+- 핵심 방법론 3가지:
+  1. 이론 요약은 5줄 이내로 제한한다.
+  2. 실습 중 막힌 지점을 그대로 제품 아이디어로 전환한다.
+  3. 비슷한 문제가 3번 이상 등장하면 구현 후보(`validating`)로 승격한다.
+
+## 2. 핵심 인사이트 (내 관점)
+- 수익화가 되는 프로그램은 거창한 아이디어보다 **내가 교육 자료를 따라 하다 직접 불편했던 순간**에서 가장 빠르게 나온다.
+- frontmatter의 `status` 값을 `idea → validating → building → shipped`로 관리하면 colab에서 파이프라인 병목을 바로 볼 수 있다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 강의·문서 요약에서 &#x27;불편 포인트&#x27;와 &#x27;mvp 체크리스트&#x27;를 자동 추출해 우선순위 점수를 매기는 아이디어 매트릭스 도구
+- **해결하는 문제:** 배운 건 많지만 무엇부터 코드로 만들어야 할지 결정 장애가 오는 문제
+- **대상 사용자:** ai·코딩 강의를 꾸준히 듣는 1인 빌더 및 직장인 사이드 프로젝트러
+- **최소 기능(mvp):**
+  - 강의 링크/노트 입력 시 아이디어 산출 `.md` 초안 생성
+  - `idea_score` 기준 상위 후보 정렬 뷰
+  - 주간 회고용 notebooklm 요약 프롬프트 제공
+
+## 4. 수익화 각도
+- **예상 과금 모델:** 무료 정적 템플릿 공개 → 팀/스터디용 공유 보드 및 자동 리포트(월 구독)
+- **초기 검증 방법:** 2주 동안 듣는 모든 교육 자료를 이 형식으로 기록하고, 가장 점수가 높은 1개 아이디어를 주말 프로젝트로 구현해 공개한다.
+
+## 5. 다음 실행 항목 (next action)
+- [ ] 최근 수강한 ai 교육 자료 3개를 이 기준으로 점수 매겨보기
+- [ ] `status: validating`으로 올릴 1순위 아이디어 선정하기">
+              <div class="card-meta">
+                <span>2026-12-30 · 교육</span>
+                <span class="score" title="아이디어 점수 4/5">★★★★☆</span>
+              </div>
+              <div class="badges">
+                <span class="badge">교육</span>
+                <span class="badge status-idea">초기 아이디어</span>
+              </div>
+              <h2><a href="posts/2026-12-30-learning-to-micro-saas.html">교육·강의 노트를 1인 마이크로 SaaS 기획서로 전환하는 공식</a></h2>
+              <p class="card-summary">강의를 들으며 적은 요약 노트에 &#x27;반복되는 불편함&#x27;과 &#x27;MVP 3기능&#x27; 항목을 강제로 붙여 바로 만들 수 있는 프로그램 후보로 전환하는 방법.</p>
+              <div class="tag-row"><span class="tag">#교육</span><span class="tag">#기획</span><span class="tag">#마이크로SaaS</span><span class="tag">#수익화</span></div>
+              <div class="card-foot">
+                <span>수익화: 월 구독 SaaS</span>
+                <a href="posts/2026-12-30-learning-to-micro-saas.html">자세히 →</a>
+              </div>
+            </article>
+            
+            <article class="card"
+              data-category="AI스킬"
+              data-status="building"
+              data-search="instagram · youtube ai 에이전트 스킬 24종 분석 및 동화 쇼츠 자동화 실습 무료·무의존성 claude 스킬 24종(instagram 13개 + youtube 11개)과 python 검증 도구 11종을 활용해 토끼와 거북이 캐러셀·3분 동화 쇼츠 대본/패키징/seo까지 완성한 실습 기록. ai스킬 콘텐츠 자동화 saas / 교육·템플릿 판매 스킬 instagram youtube shorts ai스킬 claude 자동화 콘텐츠 ## 1. 원본 자료 요약
+- 로컬 작업 폴더 `d:\ai\dev\2612 month\1230-instaram-auto`에 설치·실습한 오픈소스 ai 에이전트 스킬 모음 및 산출물 정리:
+  - **`instagram-agent-skill` (13개 스킬, mit, api 키 불필요):** `/ig-reel`, `/ig-viral`, `/ig-caption`, `/ig-carousel`, `/ig-story`, `/ig-profile`, `/ig-plan`, `/ig-human`, `/ig-comment`, `/ig-reply`, `/ig-dm`, `/ig-repurpose`, `/ig-audit`
+  - **`youtube-agent-skill` (11개 스킬, mit, api 키 불필요):** `/yt-script`, `/yt-package`, `/yt-edit`, `/yt-comment`, `/yt-plan`, `/yt-viral`, `/yt-retention`, `/yt-shorts`, `/yt-seo`, `/yt-chapters`, `/yt-audit`
+- **핵심 python 로컬 도구(무의존성):**
+  1. instagram: `hookscore.py`(26개 훅 공식 채점), `beats.py`(발화 시간/루프 점검), `caption.py`(피드 125자 컷/해시태그 5개 제한 점검), `humanize.py` &amp; `detect.py`(ai 특유 문체·비가시 문자 제거)
+  2. youtube: `hookscore.py`(21개 훅 공식), `title.py`(제목+썸네일 조합 채점), `deadair.py`(편집 컷 리스트), `chapters.py`(챕터 검증), `retention.py`(이탈 구간 분석), `swipe.py`(채널 중앙값 대비 아웃라이어 발굴)
+- **직접 생성·검증한 산출물:**
+  - `instagram-agent-guide.html` (한국어 가이드)
+  - `carousel-rabbit-turtle.html` (토끼와 거북이 인스타 캐러셀, `run-carousel.bat`)
+  - `youtube-short-rabbit-turtle.md` / `youtube-short-rabbit-turtle.html` (`run-short.bat`) — 약 35~40초 분량 youtube shorts, **`title.py` 100/100** 확정 패키징(&quot;초등학생도 3분 만에 만드는 토끼와 거북이 동화&quot; / 썸네일 문구 &quot;순서만 바꾸면 끝!&quot;)
+
+## 2. 핵심 인사이트 (내 관점)
+- **단순 프롬프트 vs. 로컬 검증 스크립트 결합:** 이 스킬 팩이 강력한 이유는 llm에게 &quot;잘 써줘&quot;라고 맡기는 게 아니라, **python 채점·린터 도구(`hookscore.py`, `caption.py`, `title.py`, `detect.py`)**로 발행 전 객관적 품질을 강제하기 때문이다.
+- **사람 최종 승인 구조:** 자동으로 업로드하지 않고 **&quot;ai는 작성·검증, 사람은 승인·게시&quot;** 원칙을 지켜 계정 리스크와 품질 저하를 동시에 막는다.
+- **하나의 소재 → 멀티 포맷 확장:** &quot;토끼와 거북이 동화&quot;라는 한 가지 소재를 `캐러셀(instagram)` → `3분 동화 쇼츠(youtube)` → `가이드 html`까지 한 폴더에서 빠르게 파생시켰다.
+- **한국어 특화 튜닝 포인트:** `voice.md`(한국어 390자/분 기준 등)와 한국어 ai 슬롭 표현 사전만 보강하면 국내 크리에이터용 강력한 툴킷이 된다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 주제 하나를 넣으면 **인스타 릴스·캐러셀 + 유튜브 쇼츠 대본·제목/썸네일 채점·seo**까지 원클릭으로 생성·검증해 주는 **한국어 원소스 멀티유즈 콘텐츠 스튜디오**
+- **해결하는 문제:** 숏폼/캐러셀 제작 시 매번 훅·자막 길이·캡션 125자 컷·해시태그 제한·ai 냄새나는 문체를 수작업으로 확인해야 하는 비효율
+- **대상 사용자:** 1인 크리에이터, ai/교육 콘텐츠 제작자, 소상공인 마케터, 학부모/동화 콘텐츠 채널 운영자
+- **최소 기능(mvp):**
+  - 기능 1: 주제 입력 → `voice.md` 말투 반영 쇼츠 대본 + 캐러셀 슬라이드 json 생성
+  - 기능 2: 내장 채점 패널 (`hookscore`, `beats`, `caption 125자`, `title+thumb`, `humanize`) 한국어판 통합
+  - 기능 3: 미리보기 html(1080×1350 캐러셀 / 쇼츠 타임코드 보드) 및 복사용 설명글·태그 일괄 출력
+
+## 4. 수익화 각도
+- **예상 과금 모델:**
+  - 무료 공개: 기본 훅 공식 및 블로그 제작 사례(검색 유입 확보)
+  - 일회성 판매: 한국어 `voice.md` 템플릿 + 한국어 슬롭 사전 + 원클릭 로컬 실행 패키지
+  - 월 구독 saas: 웹 기반 멀티채널(인스타/유튜브/스레드) 채점·리퍼포징 스튜디오
+- **초기 검증 방법:** 토끼와 거북이 시리즈처럼 동화/교육 주제로 실제 쇼츠·캐러셀 10편을 올려 **조회수·저장수·평균 시청 지속률** 데이터를 이 블로그(`exports/records.csv`)에 함께 누적 검증한다.
+
+## 5. 다음 실행 항목 (next action)
+- [ ] `instagram-agent-skill`, `youtube-agent-skill`의 한국어 `voice.md` 및 한국어 ai 슬롭 사전 커스터마이징
+- [ ] 실제 업로드용 토끼와 거북이 쇼츠·캐러셀 1편 발행 후 성과(조회수/이탈률) 기록하기
+- [ ] notebooklm에 이 기록과 기존 아이디어들을 묶어 &quot;가장 먼저 제품화할 1개 기능&quot; 질문하기
+- [ ] [원본 프로젝트 참고] youtube 에이전트 스킬: https://github.com/jakeschincariol/youtube-agent-skill">
+              <div class="card-meta">
+                <span>2026-12-30 · 스킬</span>
+                <span class="score" title="아이디어 점수 5/5">★★★★★</span>
+              </div>
+              <div class="badges">
+                <span class="badge">AI스킬</span>
+                <span class="badge status-building">구현 중</span>
+              </div>
+              <h2><a href="posts/2026-12-30-instagram-youtube-agent-skills.html">Instagram · YouTube AI 에이전트 스킬 24종 분석 및 동화 쇼츠 자동화 실습</a></h2>
+              <p class="card-summary">무료·무의존성 Claude 스킬 24종(Instagram 13개 + YouTube 11개)과 Python 검증 도구 11종을 활용해 토끼와 거북이 캐러셀·3분 동화 쇼츠 대본/패키징/SEO까지 완성한 실습 기록.</p>
+              <div class="tag-row"><span class="tag">#Instagram</span><span class="tag">#YouTube</span><span class="tag">#Shorts</span><span class="tag">#AI스킬</span><span class="tag">#Claude</span><span class="tag">#자동화</span><span class="tag">#콘텐츠</span></div>
+              <div class="card-foot">
+                <span>수익화: 콘텐츠 자동화 SaaS / 교육·템플릿 판매</span>
+                <a href="posts/2026-12-30-instagram-youtube-agent-skills.html">자세히 →</a>
+              </div>
+            </article>
+            
+            <article class="card"
+              data-category="영상자료"
+              data-status="building"
+              data-search="긴 영상 자료를 5분 아이디어 카드로 압축하는 기록 루틴 1시간짜리 유튜브·세미나 영상을 다시 볼 필요 없이, 타임스탬프와 프로그램 아이디어 1개로 압축해 아카이빙하는 실전 루틴. 영상자료 콘텐츠 + 자동화 툴 영상 영상자료 요약 자동화 colab notebooklm ## 1. 원본 자료 요약
+- 영상 자료는 텍스트보다 검색과 비교가 어려워 저장만 하고 다시 보지 않는 비율이 높다.
+- 시청 직후 **핵심 주장 3줄 + 적용할 프로그램 아이디어 1줄 + 수익화 각도 1줄**만 남겨도 자산 가치가 크게 올라간다.
+- 핵심 방법론 3가지:
+  1. 자막/스크립트 기반 요약은 claude나 gemini에 맡긴다.
+  2. 사람은 &quot;이게 내 프로그램 아이디어로 이어지는가?&quot; 판단만 한다.
+  3. 월말에 colab으로 태그 빈도와 `idea_score`를 시각화해 다음 달 집중 주제를 결정한다.
+
+## 2. 핵심 인사이트 (내 관점)
+- 영상 자체를 백업하려는 욕심을 버리고 **아이디어 카드 한 장**으로 남기면 저장 속도와 활용도가 모두 5배 이상 빨라진다.
+- 공개 블로그에 정리된 영상 아이디어 카드는 나중에 관련 프로그램을 출시할 때 자연스러운 검색 유입 경로가 된다.
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:** 영상 자막/메모를 붙여 넣으면 `idea-template.md` 규격의 블로그 포스트로 자동 변환해 주는 cli/웹 유틸리티
+- **해결하는 문제:** 긴 ai 세미나·튜토리얼 영상을 소화하고 기록하는 데 드는 시간 과부하
+- **대상 사용자:** 해외/국내 ai 영상 학습량이 많은 기획자, 개발자, 크리에이터
+- **최소 기능(mvp):**
+  - 텍스트/자막 입력 → frontmatter 포함 마크다운 생성
+  - 자동 태그 추천 및 `idea_score` 초안 부여
+  - `posts/` 폴더 저장 후 `build.py` 자동 실행
+
+## 4. 수익화 각도
+- **예상 과금 모델:** 오픈소스/무료 로컬 버전 + 원클릭 웹 앱/크롬 확장(월 소액 구독)
+- **초기 검증 방법:** 이 루틴으로 영상 10편을 정리해 보고, 수작업에서 가장 귀찮은 단계 1개를 자동화 스크립트로 만든다.
+
+## 5. 다음 실행 항목 (next action)
+- [ ] 밀린 ai 영상 북마크 중 상위 3개만 골라 카드로 정리하기
+- [ ] claude에게 `claude.md` 규칙대로 자막 → `posts/` 초안 변환 테스트하기">
+              <div class="card-meta">
+                <span>2026-12-29 · 영상</span>
+                <span class="score" title="아이디어 점수 4/5">★★★★☆</span>
+              </div>
+              <div class="badges">
+                <span class="badge">영상자료</span>
+                <span class="badge status-building">구현 중</span>
+              </div>
+              <h2><a href="posts/2026-12-29-video-notes-to-idea-matrix.html">긴 영상 자료를 5분 아이디어 카드로 압축하는 기록 루틴</a></h2>
+              <p class="card-summary">1시간짜리 유튜브·세미나 영상을 다시 볼 필요 없이, 타임스탬프와 프로그램 아이디어 1개로 압축해 아카이빙하는 실전 루틴.</p>
+              <div class="tag-row"><span class="tag">#영상자료</span><span class="tag">#요약</span><span class="tag">#자동화</span><span class="tag">#Colab</span><span class="tag">#NotebookLM</span></div>
+              <div class="card-foot">
+                <span>수익화: 콘텐츠 + 자동화 툴</span>
+                <a href="posts/2026-12-29-video-notes-to-idea-matrix.html">자세히 →</a>
+              </div>
+            </article>
+            
+      <div class="empty-state" id="emptyState" hidden>조건에 맞는 기록이 없습니다. 검색어나 필터를 초기화해 보세요.</div>
+    </section>
+
+    <section class="sync-panel">
+      <h3>AI · 제미나이 노트북 연동 데이터</h3>
+      <p>이 웹사이트는 <code>posts/*.md</code> 단일 원본에서 자동 빌드됩니다. 아래 파일을 NotebookLM과 Google Colab에 연결해 기록 전체를 분석하세요.</p>
+      <div class="sync-links">
+        <a class="btn" href="data/notebooklm_bundle.html">notebooklm_bundle 보기 (복사)</a>
+        <a class="btn" href="data/notebooklm_bundle.md" download>notebooklm_bundle.md 다운로드</a>
+        <a class="btn" href="data/records.json" target="_blank">records.json 열기</a>
+        <a class="btn" href="data/records.csv" download>records.csv 다운로드</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      마지막 빌드: 2026-12-31 07:13 · 로컬 Markdown + Git + NotebookLM + Google Colab + Claude / Antigravity 협업
+    </div>
+  </footer>
+
+  <script>
+  (function() {
+    var searchInput = document.getElementById('searchInput');
+    var resetBtn = document.getElementById('resetBtn');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var emptyState = document.getElementById('emptyState');
+    var catBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-cat]'));
+    var statusBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-status]'));
+    var activeCat = 'ALL';
+    var activeStatus = 'ALL';
+
+    function applyFilters() {
+      var q = (searchInput.value || '').trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function(card) {
+        var catOk = activeCat === 'ALL' || card.getAttribute('data-category') === activeCat;
+        var statusOk = activeStatus === 'ALL' || card.getAttribute('data-status') === activeStatus;
+        var searchOk = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+        var show = catOk && statusOk && searchOk;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      emptyState.hidden = visible > 0;
+    }
+
+    catBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        activeCat = btn.getAttribute('data-filter-cat');
+        catBtns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        applyFilters();
+      });
+    });
+
+    statusBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        activeStatus = btn.getAttribute('data-filter-status');
+        statusBtns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+    resetBtn.addEventListener('click', function() {
+      searchInput.value = '';
+      activeCat = 'ALL';
+      activeStatus = 'ALL';
+      catBtns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-filter-cat') === 'ALL'); });
+      statusBtns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-filter-status') === 'ALL'); });
+      applyFilters();
+    });
+  })();
+  </script>
+</body>
+</html>

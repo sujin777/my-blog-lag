@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>교육·강의 노트를 1인 마이크로 SaaS 기획서로 전환하는 공식 | AI 아이디어 연구소</title>
+  <meta name="description" content="강의를 들으며 적은 요약 노트에 &#x27;반복되는 불편함&#x27;과 &#x27;MVP 3기능&#x27; 항목을 강제로 붙여 바로 만들 수 있는 프로그램 후보로 전환하는 방법.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>
+(function() {
+  var saved = localStorage.getItem('idea-lab-theme');
+  if (saved === 'dark' || saved === 'light') {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  window.toggleTheme = function() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('idea-lab-theme', next);
+  };
+})();
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>AI 아이디어 연구소</a>
+      <nav class="top-actions">
+        <a class="btn" href="../index.html">← 목록으로</a>
+        <button class="btn" type="button" onclick="toggleTheme()">테마 전환</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-wrap">
+      <div class="article-meta">
+        <span class="badge">교육</span>
+        <span class="badge status-idea">초기 아이디어</span>
+        <span>2026-12-30</span>
+        <span class="score">★★★★☆ (4/5)</span>
+      </div>
+      <h1>교육·강의 노트를 1인 마이크로 SaaS 기획서로 전환하는 공식</h1>
+      <p class="article-summary">강의를 들으며 적은 요약 노트에 &#x27;반복되는 불편함&#x27;과 &#x27;MVP 3기능&#x27; 항목을 강제로 붙여 바로 만들 수 있는 프로그램 후보로 전환하는 방법.</p>
+
+      <div class="info-box">
+        <div><strong>자료 유형:</strong> 교육</div>
+        <div><strong>수익화 각도:</strong> 월 구독 SaaS</div>
+        <div><strong>원본 출처:</strong> <a href="https://example.com/learning-to-saas" target="_blank" rel="noopener noreferrer">https://example.com/learning-to-saas</a></div>
+        <div><strong>태그:</strong> <div class="tag-row"><span class="tag">#교육</span><span class="tag">#기획</span><span class="tag">#마이크로SaaS</span><span class="tag">#수익화</span></div></div>
+      </div>
+
+      <div class="prose">
+        <h2>1. 원본 자료 요약</h2>
+<ul>
+<li>대부분의 학습 기록은 &quot;무엇을 배웠다&quot;에서 끝나고 &quot;무엇을 만들 것인가&quot;로 넘어가지 못한다.</li>
+<li>강의 하나당 반드시 <strong>해결 가능한 작은 문제 1개</strong>와 <strong>3일 안에 만들 수 있는 MVP 기능 3개</strong>를 기록한다.</li>
+<li>핵심 방법론 3가지:</li>
+</ul>
+<ol>
+<li>이론 요약은 5줄 이내로 제한한다.</li>
+<li>실습 중 막힌 지점을 그대로 제품 아이디어로 전환한다.</li>
+<li>비슷한 문제가 3번 이상 등장하면 구현 후보(<code>validating</code>)로 승격한다.</li>
+</ol>
+<h2>2. 핵심 인사이트 (내 관점)</h2>
+<ul>
+<li>수익화가 되는 프로그램은 거창한 아이디어보다 <strong>내가 교육 자료를 따라 하다 직접 불편했던 순간</strong>에서 가장 빠르게 나온다.</li>
+<li>frontmatter의 <code>status</code> 값을 <code>idea → validating → building → shipped</code>로 관리하면 Colab에서 파이프라인 병목을 바로 볼 수 있다.</li>
+</ul>
+<h2>3. 프로그램 아이디어 산출</h2>
+<ul>
+<li><strong>한 줄 제품 컨셉:</strong> 강의·문서 요약에서 &#x27;불편 포인트&#x27;와 &#x27;MVP 체크리스트&#x27;를 자동 추출해 우선순위 점수를 매기는 아이디어 매트릭스 도구</li>
+<li><strong>해결하는 문제:</strong> 배운 건 많지만 무엇부터 코드로 만들어야 할지 결정 장애가 오는 문제</li>
+<li><strong>대상 사용자:</strong> AI·코딩 강의를 꾸준히 듣는 1인 빌더 및 직장인 사이드 프로젝트러</li>
+<li><strong>최소 기능(MVP):</strong></li>
+<li>강의 링크/노트 입력 시 아이디어 산출 <code>.md</code> 초안 생성</li>
+<li><code>idea_score</code> 기준 상위 후보 정렬 뷰</li>
+<li>주간 회고용 NotebookLM 요약 프롬프트 제공</li>
+</ul>
+<h2>4. 수익화 각도</h2>
+<ul>
+<li><strong>예상 과금 모델:</strong> 무료 정적 템플릿 공개 → 팀/스터디용 공유 보드 및 자동 리포트(월 구독)</li>
+<li><strong>초기 검증 방법:</strong> 2주 동안 듣는 모든 교육 자료를 이 형식으로 기록하고, 가장 점수가 높은 1개 아이디어를 주말 프로젝트로 구현해 공개한다.</li>
+</ul>
+<h2>5. 다음 실행 항목 (Next Action)</h2>
+<ul>
+<li class="task-item"><input type="checkbox" disabled> 최근 수강한 AI 교육 자료 3개를 이 기준으로 점수 매겨보기</li>
+<li class="task-item"><input type="checkbox" disabled> <code>status: validating</code>으로 올릴 1순위 아이디어 선정하기</li>
+</ul>
+      </div>
+
+      <nav class="post-nav" aria-label="이전/다음 글">
+        <a href="2026-12-31-ai-skill-workflow-archive.html">← 흩어진 AI 스킬과 프롬프트를 아이디어 자산으로 바꾸는 3단계 구조</a>
+        <a href="2026-12-30-instagram-youtube-agent-skills.html">Instagram · YouTube AI 에이전트 스킬 24종 분석 및 동화 쇼츠 자동화 실습 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      AI 아이디어 연구소 · 단일 원본 파일: <code>posts/2026-12-30-learning-to-micro-saas.md</code>
+    </div>
+  </footer>
+</body>
+</html>

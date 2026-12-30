@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>새 기록 작성 | AI 아이디어 연구소</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+(function() {
+  var saved = localStorage.getItem('idea-lab-theme');
+  if (saved === 'dark' || saved === 'light') {
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  window.toggleTheme = function() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('idea-lab-theme', next);
+  };
+})();
+</script>
+  <style>
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    .field textarea { font-family: ui-monospace, SFMono-Regular, Consolas, "Malgun Gothic", monospace; line-height: 1.55; }
+    .form-status { margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 0.9rem; display: none; }
+    .form-status.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #16a34a; border: 1px solid rgba(22, 163, 74, 0.35); }
+    .form-status.err { display: block; background: rgba(220, 38, 38, 0.12); color: #dc2626; border: 1px solid rgba(220, 38, 38, 0.35); }
+    .mode-pill { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding: 10px 18px; }
+    .btn-primary:hover { filter: brightness(0.95); background: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>AI 아이디어 연구소</a>
+      <nav class="top-actions">
+        <a class="btn" href="index.html">← 목록으로</a>
+        <button class="btn" type="button" onclick="toggleTheme()">테마 전환</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-wrap" style="max-width: 860px;">
+      <div class="article-meta">
+        <span class="badge">아이디어 산출 기록기</span>
+        <span class="mode-pill" id="modeBadge">저장 모드 확인 중...</span>
+      </div>
+      <h1>새 기록 작성</h1>
+      <p class="article-summary">로컬 실행(<code>Run.bat</code>) 중 저장하면 <code>posts/*.md</code> 파일 생성과 동시에 블로그·NotebookLM 번들·Colab CSV가 자동 갱신됩니다.</p>
+
+      <form id="postForm">
+        <div class="field">
+          <label for="title">제목 *</label>
+          <input id="title" name="title" type="text" required placeholder="예: 유튜브 AI 자동 요약 툴 아이디어">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="date">날짜</label>
+            <input id="date" name="date" type="date" value="2026-12-31">
+          </div>
+          <div class="field">
+            <label for="category">카테고리</label>
+            <input id="category" name="category" type="text" value="AI스킬" list="categoryList" placeholder="AI스킬 / 교육 / 영상자료">
+            <datalist id="categoryList">
+              <option value="AI스킬"></option>
+              <option value="교육"></option>
+              <option value="영상자료"></option>
+              <option value="아이디어"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="status">진행 상태</label>
+            <select id="status" name="status">
+              <option value="idea">초기 아이디어 (idea)</option>
+              <option value="validating">검증 중 (validating)</option>
+              <option value="building">구현 중 (building)</option>
+              <option value="shipped">출시/수익화 (shipped)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="idea_score">아이디어 점수 (1~5)</label>
+            <select id="idea_score" name="idea_score">
+              <option value="5">5 - 즉시 구현</option>
+              <option value="4">4 - 높음</option>
+              <option value="3" selected>3 - 보통</option>
+              <option value="2">2 - 참고용</option>
+              <option value="1">1 - 보관용</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="source_type">자료 유형</label>
+            <input id="source_type" name="source_type" type="text" value="영상" placeholder="영상 / 스킬 / 교육 / 메모">
+          </div>
+          <div class="field">
+            <label for="monetization">수익화 각도</label>
+            <input id="monetization" name="monetization" type="text" placeholder="예: 월 구독 SaaS / 템플릿 판매">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="source_url">원본 출처 URL (선택)</label>
+          <input id="source_url" name="source_url" type="url" placeholder="https://...">
+        </div>
+
+        <div class="field">
+          <label for="tags">태그 (쉼표로 구분)</label>
+          <input id="tags" name="tags" type="text" value="AI, 아이디어" placeholder="AI스킬, 자동화, NotebookLM">
+        </div>
+
+        <div class="field">
+          <label for="summary">한 줄 요약 *</label>
+          <input id="summary" name="summary" type="text" required placeholder="이 자료에서 얻은 핵심 인사이트와 만들고 싶은 프로그램 방향">
+        </div>
+
+        <div class="field">
+          <label for="body">본문 (Markdown)</label>
+          <textarea id="body" name="body" rows="20">## 1. 원본 자료 요약
+- 무엇에 관한 자료인가요?
+- 핵심 주장이나 방법론 3가지:
+  1.
+  2.
+  3.
+
+## 2. 핵심 인사이트 (내 관점)
+- 기존에 알던 것과 다른 점:
+- 내 작업 환경에 바로 적용할 수 있는 포인트:
+
+## 3. 프로그램 아이디어 산출
+- **한 줄 제품 컨셉:**
+- **해결하는 문제:**
+- **대상 사용자:**
+- **최소 기능(MVP):**
+  - 기능 1:
+  - 기능 2:
+  - 기능 3:
+
+## 4. 수익화 각도
+- **예상 과금 모델:** (예: 무료 체험 + 월 구독 / 일회성 구매 / 템플릿 판매)
+- **초기 검증 방법:**
+
+## 5. 다음 실행 항목 (Next Action)
+- [ ] 관련 자료 2개 추가 수집해 비교하기
+- [ ] NotebookLM에 질문해 반례/경쟁 서비스 점검하기
+- [ ] MVP 프로토타입 스펙 초안 작성하기</textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <button class="btn btn-primary" type="submit" id="saveBtn">저장하고 자동 빌드</button>
+          <button class="btn" type="button" id="downloadBtn">.md 파일로 다운로드</button>
+        </div>
+
+        <div class="form-status" id="statusBox"></div>
+      </form>
+    </article>
+  </main>
+
+  <script>
+    (function() {
+      var form = document.getElementById('postForm');
+      var statusBox = document.getElementById('statusBox');
+      var modeBadge = document.getElementById('modeBadge');
+      var saveBtn = document.getElementById('saveBtn');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var localApiAvailable = false;
+
+      function showStatus(msg, ok) {
+        statusBox.textContent = msg;
+        statusBox.className = 'form-status ' + (ok ? 'ok' : 'err');
+      }
+
+      function collectPayload() {
+        return {
+          title: document.getElementById('title').value.trim(),
+          date: document.getElementById('date').value || '2026-12-31',
+          category: document.getElementById('category').value.trim() || '기타',
+          status: document.getElementById('status').value || 'idea',
+          idea_score: parseInt(document.getElementById('idea_score').value, 10) || 3,
+          source_type: document.getElementById('source_type').value.trim() || '메모',
+          monetization: document.getElementById('monetization').value.trim() || '미정',
+          source_url: document.getElementById('source_url').value.trim(),
+          tags: document.getElementById('tags').value.split(',').map(function(t) { return t.trim(); }).filter(Boolean),
+          summary: document.getElementById('summary').value.trim(),
+          body: document.getElementById('body').value
+        };
+      }
+
+      function toMarkdown(p) {
+        var q = function(s) { return JSON.stringify(String(s || '')); };
+        var tagsJson = '[' + p.tags.map(q).join(', ') + ']';
+        return [
+          '---',
+          'title: ' + q(p.title),
+          'date: ' + q(p.date),
+          'category: ' + q(p.category),
+          'status: ' + q(p.status),
+          'monetization: ' + q(p.monetization),
+          'source_type: ' + q(p.source_type),
+          'source_url: ' + q(p.source_url),
+          'tags: ' + tagsJson,
+          'summary: ' + q(p.summary),
+          'idea_score: ' + p.idea_score,
+          '---',
+          '',
+          p.body || ''
+        ].join('\n');
+      }
+
+      function downloadMd(p) {
+        var md = toMarkdown(p);
+        var slug = (p.title || 'note').toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'note';
+        var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = p.date + '-' + slug + '.md';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      fetch('/api/health').then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+        if (d && d.ok) {
+          localApiAvailable = true;
+          modeBadge.textContent = '로컬 자동 저장 + 자동 빌드 ON';
+        } else {
+          modeBadge.textContent = '정적 모드 (.md 다운로드)';
+          saveBtn.textContent = '.md 파일로 저장';
+        }
+      }).catch(function() {
+        modeBadge.textContent = '정적 모드 (.md 다운로드)';
+        saveBtn.textContent = '.md 파일로 저장';
+      });
+
+      downloadBtn.addEventListener('click', function() {
+        var p = collectPayload();
+        if (!p.title) { showStatus('제목을 입력해 주세요.', false); return; }
+        downloadMd(p);
+        showStatus('.md 파일을 다운로드했습니다. posts/ 폴더에 넣고 Run.bat(또는 python build.py)를 실행하세요.', true);
+      });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var p = collectPayload();
+        if (!p.title || !p.summary) {
+          showStatus('제목과 한 줄 요약을 입력해 주세요.', false);
+          return;
+        }
+        if (!localApiAvailable) {
+          downloadMd(p);
+          showStatus('현재 정적 사이트 모드라 .md 파일로 다운로드했습니다. posts/ 폴더에 넣어 주세요.', true);
+          return;
+        }
+        saveBtn.disabled = true;
+        saveBtn.textContent = '저장 및 빌드 중...';
+        fetch('/api/posts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          body: JSON.stringify(p)
+        }).then(function(r) {
+          return r.json().then(function(data) { return { ok: r.ok, data: data }; });
+        }).then(function(res) {
+          if (res.ok && res.data.ok) {
+            showStatus('저장 및 자동 빌드 완료! 글 페이지로 이동합니다...', true);
+            setTimeout(function() { window.location.href = res.data.url; }, 600);
+          } else {
+            showStatus('저장 실패: ' + ((res.data && res.data.error) || '알 수 없는 오류'), false);
+            saveBtn.disabled = false;
+            saveBtn.textContent = '저장하고 자동 빌드';
+          }
+        }).catch(function(err) {
+          showStatus('요청 오류: ' + err, false);
+          saveBtn.disabled = false;
+          saveBtn.textContent = '저장하고 자동 빌드';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
