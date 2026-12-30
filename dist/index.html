@@ -27,6 +27,7 @@
       <a class="brand" href="index.html"><span class="brand-dot"></span>AI 아이디어 연구소</a>
       <nav class="top-actions">
         <a class="btn" style="background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;" href="write.html">+ 새 기록 작성</a>
+        <button class="btn" type="button" id="publishBtn" hidden>웹 배포 (Push)</button>
         <a class="btn" href="data/notebooklm_bundle.html">NotebookLM 번들</a>
         <a class="btn" href="data/records.csv" download>Colab CSV</a>
         <button class="btn" type="button" onclick="toggleTheme()">테마 전환</button>
@@ -297,7 +298,7 @@
 
   <footer class="footer">
     <div class="container">
-      마지막 빌드: 2026-12-31 07:13 · 로컬 Markdown + Git + NotebookLM + Google Colab + Claude / Antigravity 협업
+      마지막 빌드: 2026-12-31 08:13 · 로컬 Markdown + Git + NotebookLM + Google Colab + Claude / Antigravity 협업
     </div>
   </footer>
 
@@ -351,6 +352,42 @@
       statusBtns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-filter-status') === 'ALL'); });
       applyFilters();
     });
+
+    var publishBtn = document.getElementById('publishBtn');
+    if (publishBtn) {
+      fetch('/api/health').then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+        if (d && d.ok) {
+          publishBtn.hidden = false;
+        }
+      }).catch(function() {});
+
+      publishBtn.addEventListener('click', function() {
+        var msg = window.prompt('Git 커밋 메시지를 입력하세요 (취소하면 배포 중단):', '새 글 추가');
+        if (msg === null) return;
+        msg = msg.trim() || '새 글 추가';
+        var origText = publishBtn.textContent;
+        publishBtn.disabled = true;
+        publishBtn.textContent = '배포 중...';
+        fetch('/api/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          body: JSON.stringify({ message: msg })
+        }).then(function(r) {
+          return r.json().then(function(data) { return { ok: r.ok, data: data }; });
+        }).then(function(res) {
+          if (res.ok && res.data.ok) {
+            window.alert(res.data.message || 'GitHub 배포(Push) 완료! 약 1분 뒤 공개 사이트에 반영됩니다.');
+          } else {
+            window.alert('배포 실패: ' + ((res.data && res.data.error) || '알 수 없는 오류'));
+          }
+        }).catch(function(err) {
+          window.alert('배포 요청 오류: ' + err);
+        }).finally(function() {
+          publishBtn.disabled = false;
+          publishBtn.textContent = origText;
+        });
+      });
+    }
   })();
   </script>
 </body>

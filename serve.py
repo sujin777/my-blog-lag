@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import mimetypes
 import re
+import subprocess
 from datetime import datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -119,7 +120,11 @@ class Utf8Handler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self) -> None:
-        if self.path.split("?", 1)[0] != "/api/posts":
+        path = self.path.split("?", 1)[0]
+        if path == "/api/publish":
+            self._handle_publish()
+            return
+        if path != "/api/posts":
             self._send_json(404, {"ok": False, "error": "Not found"})
             return
         try:
@@ -151,6 +156,78 @@ class Utf8Handler(SimpleHTTPRequestHandler):
             200,
             {"ok": True, "slug": slug, "filename": target.name, "url": f"posts/{slug}.html"},
         )
+
+    def _handle_publish(self) -> None:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+            payload = json.loads(raw) if raw.strip() else {}
+            msg = str(payload.get("message", "")).strip() or "새 글 추가"
+        except Exception as exc:
+            self._send_json(400, {"ok": False, "error": f"잘못된 요청입니다: {exc}"})
+            return
+
+        try:
+            build.main()
+            add_res = subprocess.run(
+                ["git", "add", "."],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            if add_res.returncode != 0:
+                self._send_json(500, {"ok": False, "error": f"git add 실패: {add_res.stderr.strip()}"})
+                return
+
+            diff_res = subprocess.run(
+                ["git", "diff", "--cached", "--quiet"],
+                cwd=str(ROOT),
+                capture_output=True,
+            )
+            if diff_res.returncode == 0:
+                self._send_json(
+                    200,
+                    {"ok": True, "message": "변경된 내용이 없습니다. 이미 최신 상태입니다."},
+                )
+                return
+
+            commit_res = subprocess.run(
+                ["git", "commit", "-m", msg],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            if commit_res.returncode != 0:
+                detail = (commit_res.stderr or commit_res.stdout).strip()
+                self._send_json(500, {"ok": False, "error": f"git commit 실패: {detail}"})
+                return
+
+            push_res = subprocess.run(
+                ["git", "push", "origin", "main"],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            if push_res.returncode != 0:
+                detail = (push_res.stderr or push_res.stdout).strip()
+                self._send_json(500, {"ok": False, "error": f"git push 실패: {detail}"})
+                return
+
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "message": f"GitHub 배포(Push) 완료! ({msg}) 약 1분 뒤 공개 사이트에 반영됩니다.",
+                },
+            )
+        except Exception as exc:
+            self._send_json(500, {"ok": False, "error": str(exc)})
 
 
 def main() -> None:
